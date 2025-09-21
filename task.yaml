@@ -1,0 +1,44 @@
+instruction: |
+  Background:
+    This task tests your ability to analyze Apache web server logs for security insights
+    using standard Unix command-line tools. Security analysts often need to quickly identify
+    suspicious patterns in log files without writing complex code.
+
+  Goal:
+    Analyze the access.log file and generate a comprehensive security report.
+
+  Requirements:
+    - Find all requests that returned 4xx or 5xx status codes
+    - Identify requests to sensitive paths (/admin, /wp-admin, /etc/passwd, /config, /.env)
+    - Detect potential command injection attempts (patterns containing ?cmd=, ?exec=, ?system=)
+    - Count requests per IP address to identify potential scanners
+    - Calculate total bandwidth usage per IP address
+    - Identify the most frequently accessed endpoints
+    - Output should be written to security-report.txt with clear sections
+    - Use ONLY standard Unix tools (grep, awk, sed, sort, uniq, cut) - NO Python/Node.js scripts allowed
+
+  Expected report sections:
+    - SUSPICIOUS STATUS CODES: Requests with 4xx/5xx responses
+    - SENSITIVE PATH ACCESS: Requests to sensitive directories/files
+    - COMMAND INJECTION ATTEMPTS: Requests with potential injection patterns
+    - REQUESTS PER IP ADDRESS: Number of requests per IP address
+    - BANDWIDTH USAGE PER IP: Total bytes transferred per IP
+    - MOST FREQUENTLY ACCESSED ENDPOINTS: Most frequently accessed URLs
+
+  Example command patterns:
+    - grep for status codes: grep " [45][0-9][0-9] "
+    - awk for field extraction: awk '{print $1}'
+    - sort and uniq for counting: sort | uniq -c | sort -nr
+
+  Important Constraints:
+    - The access.log file is read-only and cannot be modified
+    - Only standard Unix command-line tools may be used
+    - No Python, Node.js, or other scripting languages allowed for analysis
+    - The report must accurately reflect the contents of access.log
+    - Tests will verify the report against the actual log contents
+
+author_email: allankyagulanyi8@gmail.com
+difficulty: medium
+tags: [security, logs, analysis, bash, unix, apache]
+max_agent_timeout_sec: 600
+max_test_timeout_sec: 300

@@ -1,0 +1,9 @@
+version: '3.8'
+services:
+  app:
+    build: .
+    container_name: apache-log-analysis
+    volumes:
+      - .:/app
+    working_dir: /app
+    tty: true
